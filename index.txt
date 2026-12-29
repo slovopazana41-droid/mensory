@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MENSORY VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04060a;--silver:#e9eef3;--steel:#8d9bab;--smoke:#2b9fd6;--line:#1d2a38;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--silver);font:500 15px/1.5 Manrope,system-ui,sans-serif;
+ padding:calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));max-width:480px;margin:auto}
+header{text-align:center;padding:12px 0 26px;background:radial-gradient(60% 55% at 50% 35%,#2b9fd650,transparent 70%)}
+.logo{width:132px;height:132px;margin:auto;position:relative}
+.logo svg,.logo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+h1{font:800 34px Unbounded,sans-serif;letter-spacing:.04em;margin-top:14px;
+ background:linear-gradient(180deg,#fff 35%,#7f8c9b);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--steel)}
+h2{font:500 15px Unbounded,sans-serif;margin:28px 0 10px}
+button{font:700 15px Manrope,system-ui,sans-serif;color:var(--silver);background:#0a111a;border:1px solid var(--line);
+ border-radius:6px;padding:14px;cursor:pointer;width:100%}
+button:active{border-color:var(--smoke);background:#0f1d2b}
+button:focus-visible{outline:2px solid var(--smoke)}
+.plan{display:flex;justify-content:space-between;margin-bottom:8px}
+.plan b{font-family:Unbounded,sans-serif;font-weight:500}
+.best{background:linear-gradient(180deg,#f4f7fa,#aeb9c5);color:#04060a;border:0}
+.best:active{background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{grid-template-columns:repeat(3,1fr)}
+</style></head><body>
+<header>
+ <div class="logo">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 20v26c0 24-16 40-38 49C28 86 12 70 12 46V20Z" fill="#0a111a" stroke="#c9d3dd" stroke-width="3"/><rect x="36" y="46" width="28" height="22" rx="3" fill="#e9eef3"/><path d="M41 46v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#e9eef3" stroke-width="5"/></svg>
+  <img src="logo.png" alt="" onerror="this.remove()">
+ </div>
+ <h1>MENSORY</h1>
+ <p>Личный ключ для защищённого соединения</p>
+</header>
+
+<h2>Тарифы</h2>
+<button class="plan" data-go="buy_30"><span>1 месяц</span><b>199 ₽</b></button>
+<button class="plan" data-go="buy_90"><span>3 месяца</span><b>499 ₽</b></button>
+<button class="plan" data-go="buy_180"><span>6 месяцев</span><b>899 ₽</b></button>
+<button class="plan best" data-go="buy_360"><span>12 месяцев, выгоднее всего</span><b>1499 ₽</b></button>
+
+<h2>Мой доступ</h2>
+<div class="grid">
+ <button data-go="config">Мой ключ</button>
+ <button data-go="profile">Профиль</button>
+</div>
+
+<h2>Монеты 🪙</h2>
+<button data-go="ref">Пригласить друга: +50 монет</button>
+
+<h2>Как установить</h2>
+<div class="grid three">
+ <button data-go="help_ios">iPhone</button>
+ <button data-go="help_android">Android</button>
+ <button data-go="help_win">Windows</button>
+</div>
+
+<h2>Помощь</h2>
+<div class="grid">
+ <button data-go="faq">Вопросы</button>
+ <button data-go="support">Поддержка</button>
+</div>
+
+<script>
+const BOT = "mensoryvpnbot";
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#04060a"); tg.setBackgroundColor("#04060a"); } catch (e) {} }
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  const url = `https://t.me/${BOT}?start=${b.dataset.go}`;
+  if (tg && tg.initData !== undefined) { tg.openTelegramLink(url); tg.close(); }
+  else location.href = url;
+});
+</script>
+</body></html>
